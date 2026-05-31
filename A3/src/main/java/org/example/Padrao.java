@@ -39,7 +39,6 @@ public class Padrao {
     }
 
     public void exibir(){
-        System.out.println(" ");
         System.out.println("------------------");
         System.out.println("Nome: "+this.nome);
         System.out.println("Matrícula: "+this.matricula);

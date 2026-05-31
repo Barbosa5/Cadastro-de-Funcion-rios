@@ -33,6 +33,7 @@ public class A3 {
                     Nproducao.add(pr);
                 break;
                 case 4:
+                    System.out.println(" ");
                     System.out.println("Número de funcionários cadastrados: "+total);
                     for(Padrao cad:Npadrao){
                         cad.exibir();

@@ -35,18 +35,28 @@ public class Producao extends Padrao{
     public void cadastroP(){
         Scanner ler = new Scanner(System.in);
         super.cadastro();
-        System.out.print("Informe a quantidade de peças produzidas: ");
-        this.qtdP = ler.nextInt();
-        System.out.print("Informe o valor das peças: ");
-        this.vPecas = ler.nextDouble();
+
+        do {
+            System.out.print("Informe a quantidade de peças produzidas: ");
+            this.qtdP = ler.nextInt();
+            if (qtdP < 0) {
+                System.out.println("Valor não aceito, informe um valor positivo");
+            }
+        }while (qtdP < 0);
+        do {
+            System.out.print("Informe o valor das peças: ");
+            this.vPecas = ler.nextDouble();
+            if (vPecas < 0) {
+                System.out.println("Valor não aceito, informe um valor positivo");
+            }
+        }while (vPecas < 0);
     }
 
     public void exibirP(){
-        System.out.println(" ");
         System.out.println("------------------");
         super.exibir();
         System.out.println("Peças produzidas: "+this.qtdP);
         System.out.println("Valor das peças: R$ "+this.vPecas);
-        System.out.println("Salário final: "+((this.qtdP*this.vPecas)+this.SALARIOB));
+        System.out.println("Salário final: R$"+((this.qtdP*this.vPecas)+this.SALARIOB));
     }
 }

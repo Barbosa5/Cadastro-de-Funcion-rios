@@ -34,18 +34,28 @@ public class Comissionado extends Padrao{
     public void cadastroC(){
         Scanner ler = new Scanner(System.in);
         super.cadastro();
-        System.out.print("Informe o valor total das vendas: R$ ");
-        this.valorV = ler.nextDouble();
-        System.out.print("Informe o percentual de comissão: ");
-        this.percentual = ler.nextDouble();
+        do {
+            System.out.print("Informe o valor total das vendas: R$ ");
+            this.valorV = ler.nextDouble();
+            if (valorV < 0){
+                System.out.println("Valor não aceito, informe um valor positivo");
+            }
+        }while (valorV < 0);
+        do {
+            System.out.print("Informe o percentual de comissão: ");
+            this.percentual = ler.nextDouble();
+            if (percentual < 0){
+                System.out.println("Valor não aceito, informe um valor positivo");
+            }
+        }while (percentual < 0);
+
     }
 
     public void exibirC(){
-        System.out.println(" ");
         System.out.println("------------------");
         super.exibir();
         System.out.println("Valor das vendas: "+this.valorV);
         System.out.println("Percentual de comissão: "+this.percentual+"%");
-        System.out.println("Salário final: "+((this.valorV*this.percentual/100)+this.SALARIOB));
+        System.out.println("Salário final: R$"+((this.valorV*this.percentual/100)+this.SALARIOB));
     }
 }
