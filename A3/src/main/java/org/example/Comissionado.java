@@ -31,7 +31,8 @@ public class Comissionado extends Padrao{
         this.percentual = percentual;
     }
 
-    public void cadastroC(){
+    @Override
+    public void cadastro(){
         Scanner ler = new Scanner(System.in);
         super.cadastro();
         do {
@@ -48,10 +49,9 @@ public class Comissionado extends Padrao{
                 System.out.println("Valor não aceito, informe um valor positivo");
             }
         }while (percentual < 0);
-
     }
-
-    public void exibirC(){
+    @Override
+    public void exibir(){
         System.out.println("------------------");
         super.exibir();
         System.out.println("Valor das vendas: "+this.valorV);

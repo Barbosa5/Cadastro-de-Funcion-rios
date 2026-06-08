@@ -32,7 +32,8 @@ public class Producao extends Padrao{
         this.vPecas = vPecas;
     }
 
-    public void cadastroP(){
+    @Override
+    public void cadastro(){
         Scanner ler = new Scanner(System.in);
         super.cadastro();
 
@@ -51,8 +52,8 @@ public class Producao extends Padrao{
             }
         }while (vPecas < 0);
     }
-
-    public void exibirP(){
+    @Override
+    public void exibir(){
         System.out.println("------------------");
         super.exibir();
         System.out.println("Peças produzidas: "+this.qtdP);

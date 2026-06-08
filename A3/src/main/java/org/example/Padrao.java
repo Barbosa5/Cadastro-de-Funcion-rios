@@ -2,7 +2,7 @@ package org.example;
 import java.util.Scanner;
 
 public class Padrao {
-    float SALARIOB = 2000;
+    protected float SALARIOB = 2000;
     private String nome;
     private String matricula;
 

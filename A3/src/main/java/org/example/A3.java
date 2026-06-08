@@ -4,12 +4,10 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 public class A3 {
-    public static void main() {
+    public static void main(String[] args) {
 
         int op,total=0;
-        ArrayList<Padrao> Npadrao = new ArrayList();
-        ArrayList<Comissionado> Ncomissionado = new ArrayList();
-        ArrayList<Producao> Nproducao = new ArrayList();
+        ArrayList<Padrao> Funcionarios = new ArrayList();
 
         do{
             op = menu();
@@ -20,29 +18,23 @@ public class A3 {
                 case 1:
                     Padrao p = new Padrao();
                     p.cadastro();
-                    Npadrao.add(p);
+                    Funcionarios.add(p);
                 break;
                 case 2:
                     Comissionado c = new Comissionado();
-                    c.cadastroC();
-                    Ncomissionado.add(c);
+                    c.cadastro();
+                    Funcionarios.add(c);
                 break;
                 case 3:
                     Producao pr = new Producao();
-                    pr.cadastroP();
-                    Nproducao.add(pr);
+                    pr.cadastro();
+                    Funcionarios.add(pr);
                 break;
                 case 4:
                     System.out.println(" ");
                     System.out.println("Número de funcionários cadastrados: "+total);
-                    for(Padrao cad:Npadrao){
-                        cad.exibir();
-                    }
-                    for(Comissionado cad:Ncomissionado){
-                        cad.exibirC();
-                    }
-                    for(Producao cad:Nproducao){
-                        cad.exibirP();
+                    for(Padrao f: Funcionarios){
+                        f.exibir();
                     }
                 break;
                 case 0:
